@@ -17,6 +17,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - In WordPress code, a callback named as a string in `add_action`, `add_filter`, `add_shortcode`, the meta box, settings and admin menu functions and the plugin lifecycle hooks now links to its function, so a hooked function no longer looks unused.
 - In PHP, a call through an interface, an abstract method, a parent class, a trait or an enum's interface now reaches the methods that implement or override it, also through an abstract class in between, as it already did in Java, C# and TypeScript.
 - In PHP, a static call through a variable holding a class name, `$class = 'Foo'; $class::make()` or `$class = Foo::class`, now reaches that class's method when the function assigns the variable once.
+- In WordPress code, an include built from a path constant, `require_once MY_PLUGIN_PATH . 'includes/x.php'` with `define('MY_PLUGIN_PATH', plugin_dir_path(__FILE__))`, or from `get_stylesheet_directory()` or `get_template_directory()`, now links the file it loads.
 
 ### Fixes
 
