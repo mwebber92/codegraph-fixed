@@ -1462,7 +1462,9 @@ impl<'t> Walker<'t> {
                 let Some(callee) = php_enclosing_call_name(v).map(|f| self.text(f)) else {
                     return;
                 };
-                if !is_php_callable_hof(callee) && !is_wp_callable_arg(v, callee) {
+                if !is_php_callable_hof(callee.strip_prefix('\\').unwrap_or(callee))
+                    && !is_wp_callable_arg(v, callee)
+                {
                     return;
                 }
                 let Some(content) = self.php_string_content(v) else { return };
@@ -1506,13 +1508,17 @@ impl<'t> Walker<'t> {
     }
 
     /// phpStringContent: the string's first string_content child, trimmed.
+    /// phpStringContent: only a string that is one plain run of text; an escape
+    /// or an interpolation would leave a fragment.
     fn php_string_content(&self, node: Node) -> Option<String> {
-        for c in node.named_children(&mut node.walk()) {
-            if c.kind() == "string_content" {
-                return Some(self.text(c).trim().to_string());
-            }
+        if node.named_child_count() != 1 {
+            return None;
         }
-        None
+        let c = node.named_child(0)?;
+        if c.kind() != "string_content" {
+            return None;
+        }
+        Some(self.text(c).trim().to_string())
     }
 
     fn push_fn_ref_cand(&mut self, from: u32, name: &str, node: Node, skip_gate: bool) {

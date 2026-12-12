@@ -12,6 +12,10 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- In PHP, a WordPress callback named as a string now links to its function: `add_action('init', 'boot')`, `add_filter`, `remove_action`, `has_filter`, `add_shortcode`, the activation, deactivation and uninstall hooks, `add_meta_box`, `wp_add_dashboard_widget`, the settings section and field functions, and the admin menu page functions. Only the string where the callback goes counts, so a hook named like one of your functions does not link to it. `function_exists('fn')` links too, and a call written with a leading backslash (`\add_action`, `\function_exists`) is read the same. A string callback with an escape or a `{$variable}` in it no longer links to a function named after one part of it. Run `codegraph index` to pick this up in a project indexed earlier.
+
 
 ## [1.6.7] - 2026-11-30
 
