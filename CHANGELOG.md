@@ -15,6 +15,7 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - In PHP, a WordPress callback named as a string now links to its function: `add_action('init', 'boot')`, `add_filter`, `remove_action`, `has_filter`, `add_shortcode`, the activation, deactivation and uninstall hooks, `add_meta_box`, `wp_add_dashboard_widget`, the settings section and field functions, and the admin menu page functions. Only the string where the callback goes counts, so a hook named like one of your functions does not link to it. `function_exists('fn')` links too, and a call written with a leading backslash (`\add_action`, `\function_exists`) is read the same. A string callback with an escape or a `{$variable}` in it no longer links to a function named after one part of it. Run `codegraph index` to pick this up in a project indexed earlier.
+- In PHP, a call through an interface, an abstract method, a parent class or a trait now reaches the method that overrides it, as it already did in Java, C#, TypeScript and the other languages with classes. Callers of `RunnerImpl::run` now show `Runner::run`, and impact on the override reaches every function that calls through the interface. Method names match case-insensitively, as PHP does. A private method and a constructor never link to a subclass's namesake, because PHP does not dispatch them to it. Run `codegraph index` to pick this up.
 
 
 ## [1.6.7] - 2026-11-30
