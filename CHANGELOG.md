@@ -12,10 +12,17 @@ and adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Fixed
+### New Features
 
-- In PHP, a WordPress callback named as a string now links to its function: `add_action('init', 'boot')`, `add_filter`, `remove_action`, `has_filter`, `add_shortcode`, the activation, deactivation and uninstall hooks, `add_meta_box`, `wp_add_dashboard_widget`, the settings section and field functions, and the admin menu page functions. Only the string where the callback goes counts, so a hook named like one of your functions does not link to it. `function_exists('fn')` links too, and a call written with a leading backslash (`\add_action`, `\function_exists`) is read the same. A string callback with an escape or a `{$variable}` in it no longer links to a function named after one part of it. Run `codegraph index` to pick this up in a project indexed earlier.
-- In PHP, a call through an interface, an abstract method, a parent class or a trait now reaches the method that overrides it, as it already did in Java, C#, TypeScript and the other languages with classes. Callers of `RunnerImpl::run` now show `Runner::run`, and impact on the override reaches every function that calls through the interface. Method names match case-insensitively, as PHP does. A private method and a constructor never link to a subclass's namesake, because PHP does not dispatch them to it. Run `codegraph index` to pick this up.
+- In WordPress code, a callback named as a string in `add_action`, `add_filter`, `add_shortcode`, the meta box, settings and admin menu functions and the plugin lifecycle hooks now links to its function, so a hooked function no longer looks unused.
+- In PHP, a call through an interface, an abstract method, a parent class, a trait or an enum's interface now reaches the methods that implement or override it, also through an abstract class in between, as it already did in Java, C# and TypeScript.
+
+### Fixes
+
+- In PHP, `function_exists('fn')` and a call written with a leading backslash (`\add_action`) now link the named function, and a string callback containing an escape or a `{$variable}` no longer links to a function named after one part of it.
+- In PHP, a change to one subclass's constructor or static method no longer appears to affect its sibling subclasses, since PHP calls those by class name and never dispatches them.
+
+Run `codegraph index` once to pick these up in a project indexed earlier.
 
 
 ## [1.6.7] - 2026-11-30
